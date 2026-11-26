@@ -81,9 +81,9 @@ erDiagram
         varchar(10) language_code FK
     }
     t_user_account ||..|| t_user_setting : user_account_id
-    t_locale ||..o{ t_user_setting : language_code
+    t_language ||..o{ t_user_setting : language_code
 
-    t_locale {
+    t_language {
         int id PK
         varchar(10) code
         varchar(100) name
