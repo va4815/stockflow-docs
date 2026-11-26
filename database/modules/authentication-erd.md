@@ -31,9 +31,9 @@ This section describes the purpose and relationships of each table in the Authen
 ### t_user_setting
 
 - Each `User Setting` belongs to one `User Account`
-- Each `User Setting` references one preferred `Locale`
+- Each `User Setting` references one preferred `Language`
 
-### t_locale
+### t_language
 
 - `code` stores the locale identifier
 - `name` stores the locale description
