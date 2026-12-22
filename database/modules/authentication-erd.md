@@ -11,6 +11,10 @@ This section describes the purpose and relationships of each table in the Authen
 - Each `User Account` has one `User Setting`
 - Each `User Account` can belong to multiple `User Account Group`
 
+### t_user_account_activation
+
+- Each `User Account` can have multiple `Activation` records, but only one could be activated and multiple tokens could be revoked
+
 ### t_user_account_group
 
 - Each `User Account Group` can contain multiple `User Account`
@@ -57,7 +61,7 @@ erDiagram
         varchar(100) kc_id "Not Null"
 
         varchar(100) username UK "Not Null"
-        varchar(255) email UK
+        varchar(255) email UK "Not Null"
         
         varchar(100) first_name
         varchar(100) last_name
@@ -82,6 +86,18 @@ erDiagram
     }
     t_user_account ||..|| t_user_setting : user_account_id
     t_language ||..o{ t_user_setting : language_code
+
+    t_user_account_activation {
+        SERIAL id PK
+        SERIAL user_account_id FK, UK
+        varchar(255) token_hash UK
+        timestamp expires_at
+        timestamp activated_at
+        timestamp revoked_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    t_user_account ||..o{ t_user_account_activation : user_account_id
 
     t_language {
         int id PK
